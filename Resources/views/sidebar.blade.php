@@ -1,7 +1,7 @@
 <section data-freemiuslite class="panel panel-default">
     <div class="panel-heading">
         <button class="btn btn-xs btn-default pull-right" type="button">Refresh</button>
-        <strong>Freemius</strong>
+        <strong>Glue for Freemius and Freescout</strong>
     </div>
     <div class="panel-body" aria-live="polite">
         @foreach($products as $id => $name)

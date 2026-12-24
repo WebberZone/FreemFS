@@ -20,8 +20,8 @@ done < "$work/files"
 mkdir -p dist
 (
     cd "$work"
-    zip -qr FreemiusLite.zip FreemiusLite -x '*/.DS_Store'
+    zip -qr FreemFS.zip FreemiusLite -x '*/.DS_Store'
 )
-unzip -tq "$work/FreemiusLite.zip"
-mv "$work/FreemiusLite.zip" dist/
+unzip -tq "$work/FreemFS.zip"
+mv "$work/FreemFS.zip" dist/
 cp module.json dist/

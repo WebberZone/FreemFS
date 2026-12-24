@@ -18,7 +18,7 @@ class FreemiusLiteServiceProvider extends ServiceProvider
         });
 
         \Eventy::addFilter('settings.sections', function ($sections) {
-            $sections['freemiuslite'] = ['title' => 'FreemiusLite', 'icon' => 'credit-card'];
+            $sections['freemiuslite'] = ['title' => 'Glue for Freemius and Freescout', 'icon' => 'credit-card'];
             return $sections;
         });
         \Eventy::addFilter('settings.section_settings', function ($settings, $section) {

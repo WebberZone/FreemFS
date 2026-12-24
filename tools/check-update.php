@@ -7,7 +7,7 @@ if (PHP_SAPI !== 'cli') {
 function manifest($json)
 {
     $data = json_decode($json, true);
-    if (($data['alias'] ?? '') !== 'freemiuslite' || ($data['name'] ?? '') !== 'FreemiusLite'
+    if (($data['alias'] ?? '') !== 'freemiuslite' || ($data['name'] ?? '') !== 'Glue for Freemius and Freescout'
         || !preg_match('/^\d+\.\d+\.\d+$/D', $data['version'] ?? '')
         || !preg_match('/^\d+\.\d+\.\d+$/D', $data['requiredAppVersion'] ?? '')) {
         throw new RuntimeException('Invalid release manifest');
@@ -59,6 +59,6 @@ function checkRelease()
 try {
     checkRelease();
 } catch (Throwable $error) {
-    fwrite(STDERR, 'FreemiusLite check failed: '.($error instanceof RuntimeException ? $error->getMessage() : get_class($error)).PHP_EOL);
+    fwrite(STDERR, 'FreemFS check failed: '.($error instanceof RuntimeException ? $error->getMessage() : get_class($error)).PHP_EOL);
     exit(1);
 }

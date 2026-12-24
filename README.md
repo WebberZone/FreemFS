@@ -1,4 +1,4 @@
-# FreemiusLite 1.0.0
+# Glue for Freemius and Freescout 1.0.0
 
 A conversation sidebar for FreeScout 1.8.256. Each configured product uses its own Freemius Bearer token. No developer credentials, core patches, migrations, queue workers or additional Composer packages are needed.
 
@@ -6,8 +6,8 @@ A conversation sidebar for FreeScout 1.8.256. Each configured product uses its o
 
 1. Use HTTPS, disable production debugging and request-body tracing, and keep FreeScout’s APP_KEY stable and private. PHP needs cURL with trusted CA certificates and outbound HTTPS access to api.freemius.com. Use a persistent FreeScout cache driver.
 2. Extract the ZIP into the FreeScout Modules directory. Check that the path is `Modules/FreemiusLite/module.json` with no extra directory level.
-3. Activate FreemiusLite under Manage → Modules. If needed, run `php artisan freescout:clear-cache` from the FreeScout root as its usual application user.
-4. As an administrator, open Manage → Settings → FreemiusLite. Add Contextual Related Posts, Top 10, Better Search and Knowledge Base individually. For each product, get its ID from Settings → Information and its API Bearer Authorization Token from Settings → API & Keys in the Freemius developer dashboard. Paste only the token into the password field and save that product.
+3. Activate **Glue for Freemius and Freescout** under Manage → Modules. If needed, run `php artisan freescout:clear-cache` from the FreeScout root as its usual application user.
+4. As an administrator, open Manage → Settings → **Glue for Freemius and Freescout**. Add Contextual Related Posts, Top 10, Better Search and Knowledge Base individually. For each product, get its ID from Settings → Information and its API Bearer Authorization Token from Settings → API & Keys in the Freemius developer dashboard. Paste only the token into the password field and save that product.
 5. Open a conversation. Refresh repeats the lookups. Check a known subscription, a secondary address and an address with no account.
 
 Leave the token blank to retain it when renaming a product. To change the ID remove the product and add it again with its own token. Removing a product has no effect on Freemius.
@@ -40,7 +40,7 @@ AGPL-3.0-only. See LICENSE.
 
 ## Releases and updates
 
-Run `./build.sh` after updating the version in module.json and the changelog. Attach both `dist/module.json` and `dist/FreemiusLite.zip` to the same stable GitHub release and mark it latest. Publish both assets together. The ZIP must contain the FreemiusLite directory. GitHub’s automatic source archives have a different layout.
+Run `./build.sh` after updating the version in module.json and the changelog. Attach both `dist/module.json` and `dist/FreemFS.zip` to the same stable GitHub release and mark it latest. Publish both assets together. The ZIP must contain the FreemiusLite directory. GitHub’s automatic source archives have a different layout.
 
 Keep this release channel compatible with FreeScout 1.8.256. Its native manual updater does not enforce the minimum version for third-party modules. The build rejects a changed minimum. Publish incompatible versions separately.
 
