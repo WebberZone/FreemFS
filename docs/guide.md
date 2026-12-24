@@ -49,7 +49,7 @@ FreemFS uses GET requests to Freemius. The token itself can authorize changes, s
 
 ## Updates and removal
 
-Check **Manage → Modules** for updates. [Version 1.0.1]({{ site.repo }}/blob/main/CHANGELOG.md) keeps your existing products and encrypted tokens when you upgrade from 1.0.0.
+Check **Manage → Modules** for updates. [Version 1.0.2]({{ site.repo }}/blob/main/CHANGELOG.md) keeps your existing products and encrypted tokens when you upgrade from 1.0.0 or 1.0.1. Look for the mailbox icon in the conversation sidebar. Each license lists production and local or staging sites separately.
 
 ### Automatic updates
 

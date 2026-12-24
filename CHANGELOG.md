@@ -1,5 +1,9 @@
 # FreemFS changelog
 
+## [1.0.2](https://github.com/WebberZone/FreemFS/releases/tag/v1.0.2) · December 24, 2026
+
+- Redesigned the conversation sidebar with the FreemFS mailbox illustration, color-coded license status and separate rows for production and local or staging sites.
+
 ## [1.0.1](https://github.com/WebberZone/FreemFS/releases/tag/v1.0.1) · December 24, 2026
 
 - Added a single form for adding, editing and removing multiple products. Click **Save products** to apply all changes together.
