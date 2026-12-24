@@ -17,11 +17,16 @@ You need administrator access to a self-hosted FreeScout installation running 1.
 ## Connect your products
 
 1. In the [Freemius dashboard](https://dashboard.freemius.com/), select the product. Open **Settings → Information** and copy the product ID.
-2. In FreeScout, go to **Manage → Settings → FreemFS**. Enter a name your agents will recognize and the product ID.
+2. In FreeScout, go to **Manage → Settings → FreemFS**. Enter a name your agents will recognize and the product ID. If you already have products, click **Add product** to open a new row.
 3. In Freemius, open **Settings → API & Keys**. Copy the **API Bearer Authorization Token** for the same product. Paste it into the password field without the word `Bearer`.
-4. Click **Add product**. In version 1.0.0 a new blank form appears below the saved product. Repeat for each product. If your form has **Save products**, add all the rows first, then save them together.
+4. Click **Add product** for each additional product. Use **Remove row** to discard an unsaved row.
+5. Click **Save products** once. You can leave new token fields blank and enter the tokens later. Only products with a saved token appear in ticket lookups.
 
-Leave an existing token field blank to keep the saved token. To correct a saved product ID, remove that entry and add the product again with its own token.
+To rename a product, edit its name and leave the token field blank. FreemFS keeps the existing token. To replace it, enter the new token and save.
+
+To remove a saved product, select **Remove on save** and click **Save products**. Saved IDs are read-only. To correct an ID, remove the entry and add the product again with its own token.
+
+If another administrator saves changes while you have the page open, FreemFS rejects your outdated form. Review the latest settings and reapply your changes.
 
 ## Check a ticket
 
@@ -44,7 +49,7 @@ FreemFS uses GET requests to Freemius. The token itself can authorize changes, s
 
 ## Updates and removal
 
-Check **Manage → Modules** for updates. For unattended updates, see the [optional daily checker]({{ site.repo }}#updates).
+Check **Manage → Modules** for updates. [Version 1.0.1]({{ site.repo }}/blob/main/CHANGELOG.md) keeps your existing products and encrypted tokens when you upgrade from 1.0.0. For unattended updates, see the [optional daily checker]({{ site.repo }}#updates).
 
 To uninstall, stop any scheduled check and remove each product in settings to delete the stored tokens. Deactivate FreemFS, run `php artisan freescout:clear-cache` and remove `Modules/FreemFS`. Clear the cache again. Removing the module leaves your Freemius accounts and licenses unchanged.
 

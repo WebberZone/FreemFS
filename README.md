@@ -2,7 +2,7 @@
 
 FreemFS shows a customer’s Freemius licenses and subscriptions in the FreeScout conversation sidebar. You can check which plan they bought, whether it renews and how many sites they’ve activated while you read their ticket.
 
-[Download FreemFS.zip](https://github.com/WebberZone/FreemFS/releases/latest/download/FreemFS.zip) · [See an example](https://webberzone.github.io/FreemFS/) · [Setup guide](https://webberzone.github.io/FreemFS/guide/) · [Changelog](CHANGELOG.md)
+[Download FreemFS 1.0.1](https://github.com/WebberZone/FreemFS/releases/latest/download/FreemFS.zip) · [See an example](https://webberzone.github.io/FreemFS/) · [Setup guide](https://webberzone.github.io/FreemFS/guide/) · [Changelog](CHANGELOG.md)
 
 ## What agents see
 
@@ -19,10 +19,10 @@ You need self-hosted FreeScout 1.8.256 or later, PHP cURL, HTTPS and outbound ac
 1. Extract the release asset **FreemFS.zip** into the FreeScout root’s `Modules` directory. Check that `Modules/FreemFS/module.json` exists. GitHub’s automatic source ZIP has a different layout.
 2. As an administrator, activate **FreemFS** under **Manage → Modules**.
 3. In the [Freemius dashboard](https://dashboard.freemius.com/), select the product. Get its ID from **Settings → Information** and its API Bearer Authorization Token from **Settings → API & Keys**.
-4. Open **Manage → Settings → FreemFS**. Enter the product name, ID and token without the `Bearer` prefix. In 1.0.0, click **Add product** and repeat in the new form below. If you see **Save products**, add all rows and save once. Rows without a saved token stay inactive.
+4. Open **Manage → Settings → FreemFS**. Enter the first product’s name, ID and token without the `Bearer` prefix. Click **Add product** for each additional row, then **Save products** once. You can save a name and ID now and add the token later. FreemFS skips products without tokens.
 5. Open a ticket from a known customer. If there’s no match, check their purchase email is on the customer record. If there’s a lookup error, check the product ID and token belong together.
 
-Leave a saved token field blank to keep it. To change an ID, remove that product and add it again with the correct ID and token.
+Leave the token field blank to keep an existing token. To remove a saved product, select **Remove on save** and click **Save products**. To correct a saved ID, remove the entry and add it again with the correct ID and token.
 
 ## Data and permissions
 
@@ -33,7 +33,7 @@ Leave a saved token field blank to keep it. To change an ID, remove that product
 
 ## Updates
 
-Open **Manage → Modules** to check for a new release. For optional unattended updates, copy [check-update.php](tools/check-update.php) outside the web root and schedule it as the FreeScout application user. Adjust both paths in this example for your server.
+Open **Manage → Modules** to check for a new release. When you upgrade from 1.0.0, FreemFS keeps your products and encrypted tokens. For optional unattended updates, copy [check-update.php](tools/check-update.php) outside the web root and schedule it as the FreeScout application user. Adjust both paths in this example for your server.
 
 ```cron
 17 4 * * * cd /var/www/freescout && /usr/bin/php /usr/local/lib/freemfs/check-update.php
