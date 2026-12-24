@@ -1,47 +1,58 @@
 # FreemFS – Freemius integration for FreeScout
 
-A conversation sidebar for FreeScout 1.8.256. Each configured product uses its own Freemius Bearer token. No developer credentials, core patches, migrations, queue workers or additional Composer packages are needed.
+FreemFS shows a customer’s Freemius licenses and subscriptions in the FreeScout conversation sidebar. You can check which plan they bought, whether it renews and how many sites they’ve activated while you read their ticket.
 
-## Install
+[Download FreemFS.zip](https://github.com/WebberZone/FreemFS/releases/latest/download/FreemFS.zip) · [See an example](https://webberzone.github.io/FreemFS/) · [Setup guide](https://webberzone.github.io/FreemFS/guide/) · [Changelog](CHANGELOG.md)
 
-1. Use HTTPS, disable production debugging and request-body tracing, and keep FreeScout’s APP_KEY stable and private. PHP needs cURL with trusted CA certificates and outbound HTTPS access to api.freemius.com. Use a persistent FreeScout cache driver.
-2. Extract the ZIP into the FreeScout Modules directory. Check that the path is `Modules/FreemFS/module.json` with no extra directory level.
-3. Activate **FreemFS** under Manage → Modules. If needed, run `php artisan freescout:clear-cache` from the FreeScout root as its usual application user.
-4. As an administrator, open Manage → Settings → **FreemFS**. Add Contextual Related Posts, Top 10, Better Search and Knowledge Base individually. For each product, get its ID from Settings → Information and its API Bearer Authorization Token from Settings → API & Keys in the Freemius developer dashboard. Paste only the token into the password field and save that product.
-5. Open a conversation. Refresh repeats the lookups. Check a known subscription, a secondary address and an address with no account.
+## What agents see
 
-Leave the token blank to retain it when renaming a product. To change the ID remove the product and add it again with its own token. Removing a product has no effect on Freemius.
+FreemFS checks every email address on the customer record against each connected product. It matches the full address, ignoring case. For each match, the sidebar links to the customer in Freemius and lists their plans, licenses, expiration dates, activation counts and subscriptions.
 
-## Behaviour and privacy
+A customer can cancel an annual renewal and still have an active license. FreemFS shows the two statuses separately. Production activations appear alongside a separate count for local and staging sites.
 
-FreeScout stores encrypted tokens in the freemfs_products option using its application key. The settings form submits a new token to FreeScout by local POST with CSRF protection. Saved tokens never populate the form. Protect database backups and the application key separately. The module does not log credentials. Exclude the settings request body and outgoing Authorization header from external tracing.
+Each product loads independently after the conversation opens. Results, including empty matches, are cached for 15 minutes. **Refresh** requests fresh data. If a lookup fails, the sidebar identifies the affected product and keeps the other results visible.
 
-Each product loads independently after the sidebar renders. FreeScout checks the conversation view policy before reading customer data or cache entries. Every distinct nonblank email on the customer record is sent to each configured product as a query parameter. Matching is case-insensitive and exact. Only FreeScout makes authenticated calls, using GET over HTTPS without redirects. Requests have a one-second connect timeout, three seconds total per call and a twelve-second budget per product. Paged collections use 50 records per page and fail if 100 full pages are reached.
+## Install and configure
 
-Successful summaries, including misses, are cached for 15 minutes per customer, address list and product configuration. The cache contains matched emails and account summaries, not raw API responses or licence keys. Refresh clears the corresponding entries. A failed lookup suppresses that product’s incomplete results and shows an error alongside any successful products. A match without purchases still shows its account link.
+You need self-hosted FreeScout 1.8.256 or later, PHP cURL, HTTPS and outbound access to `api.freemius.com`. FreemFS uses FreeScout’s existing dependencies and cache. It requires no core edits or database migrations.
 
-Sites are activation counts, split into production and local/staging. A null expiry means lifetime. Dates without a timezone are interpreted as UTC. Licence cancellation and expiry are independent of subscription renewal. Subscriptions are matched by licence ID and all returned subscriptions are shown. Missing plans fall back to their IDs.
+1. Extract the release asset **FreemFS.zip** into the FreeScout root’s `Modules` directory. Check that `Modules/FreemFS/module.json` exists. GitHub’s automatic source ZIP has a different layout.
+2. As an administrator, activate **FreemFS** under **Manage → Modules**.
+3. In the [Freemius dashboard](https://dashboard.freemius.com/), select the product. Get its ID from **Settings → Information** and its API Bearer Authorization Token from **Settings → API & Keys**.
+4. Open **Manage → Settings → FreemFS**. Enter the product name, ID and token without the `Bearer` prefix. In 1.0.0, click **Add product** and repeat in the new form below. If you see **Save products**, add all rows and save once. Rows without a saved token stay inactive.
+5. Open a ticket from a known customer. If there’s no match, check their purchase email is on the customer record. If there’s a lookup error, check the product ID and token belong together.
 
-## Remove
+Leave a saved token field blank to keep it. To change an ID, remove that product and add it again with the correct ID and token.
 
-Remove each product in settings to delete its encrypted token, then deactivate the module under Manage → Modules. Run `php artisan freescout:clear-cache` before deleting the FreemFS directory, then clear the cache again. Deactivation alone retains settings. Cached summaries expire after 15 minutes. To clear them immediately, use FreeScout’s application-wide cache clear command above. Existing backups may retain old encrypted settings.
+## Data and permissions
 
-## Verification
+- Only administrators can change settings. FreeScout checks the agent’s conversation access before returning cached or fresh results.
+- The module sends customer email addresses to Freemius in HTTPS query parameters. Each product uses its own Bearer token. The [Freemius API](https://freemius.com/help/api/) calls use GET with redirects disabled.
+- Treat tokens as write-capable credentials. FreeScout encrypts them in `freemfs_products` using its application key. Keep `APP_KEY` private and back it up separately. Disable production debugging and exclude request bodies, authorization headers and customer email addresses from logs.
+- The cache contains matched email addresses and account summaries. FreemFS excludes raw API responses and license keys. Each product lookup has a 12-second budget, with up to three seconds per request.
 
-Run `php Tests/run.php` from this directory. Tests use fake responses and need no network, credentials or FreeScout installation.
+## Updates
 
-The [API guide](https://freemius.com/help/api/) and [OpenAPI specification](https://api.freemius.com/v1/openapi.json) document product Bearer auth, users.json with email, user licences and subscriptions, and plans.json. The [FreeScout sidebar](https://github.com/freescout-help-desk/freescout/blob/1.8.256/resources/views/conversations/partials/customer_sidebar.blade.php) provides conversation.before_prev_convs. The [settings controller](https://github.com/freescout-help-desk/freescout/blob/1.8.256/app/Http/Controllers/SettingsController.php) supplies the settings filters.
+Open **Manage → Modules** to check for a new release. For optional unattended updates, copy [check-update.php](tools/check-update.php) outside the web root and schedule it as the FreeScout application user. Adjust both paths in this example for your server.
 
-Local checks used the tagged FreeScout source, temporary SQLite tables, dummy credentials and Chrome with mocked responses. No live Freemius requests with credentials were made. The dashboard link follows the route seen in [presswizards/Freemius](https://github.com/presswizards/Freemius), which was not confirmed in current official documentation or a signed-in dashboard. Chrome checks used FreeScout’s real customer sidebar partial with a stub customer profile, FreeScout styles and mocked API responses at 1366 and 390 pixels, both with and without the local [FreeHelp 1.0.3](https://github.com/zackkatz/FreeHelp/blob/7aa866ae34af6295ac56beed2c96ce7953248447/Providers/FreeHelpServiceProvider.php) styles and JavaScript. Delayed results, mixed success and error, long account lists and Refresh passed. FreeHelp can remove the new-tab target from dashboard links after jQuery requests. FreeHelp is optional. Full-page navigation, the installed server’s configuration and end-to-end module installation and removal were not tested.
+```cron
+17 4 * * * cd /var/www/freescout && /usr/bin/php /usr/local/lib/freemfs/check-update.php
+```
 
-## Licence
+The checker reads the latest stable release manifest, checks compatibility and runs `php artisan freescout:module-update freemfs` only when a newer version is available. FreeScout clears application caches during an update. Monitor the job’s exit status and output. Only enable automatic installation if you trust the release source.
 
-AGPL-3.0-only. See LICENSE.
+## Remove FreemFS
 
-## Releases and updates
+Stop the scheduled check if you installed it. Remove the products in settings to delete the encrypted tokens. Deactivate the module and run `php artisan freescout:clear-cache` before deleting `Modules/FreemFS`. Clear the cache again. Deactivation alone keeps your settings.
 
-Run `./build.sh` after updating the version in module.json and the changelog. Attach both `dist/module.json` and `dist/FreemFS.zip` to the same stable GitHub release and mark it latest. Publish both assets together. The ZIP must contain the FreemFS directory. GitHub’s automatic source archives have a different layout.
+## Development
 
-Keep this release channel compatible with FreeScout 1.8.256. Its native manual updater does not enforce the minimum version for third-party modules. The build rejects a changed minimum. Publish incompatible versions separately.
+Run `php Tests/run.php` for the mocked API tests. No credentials are required. Run `./build.sh` for the tests, PHP syntax checks and ZIP validation. The release assets are `dist/FreemFS.zip` and `dist/module.json`. Publish both together. Keep this release channel compatible with FreeScout 1.8.256 because the native third-party installer can skip the minimum version check.
 
-FreeScout can check the release from Manage → Modules. For unattended checks, install tools/check-update.php outside the web root and run it daily as the FreeScout application user from the FreeScout root. The script checks the latest stable release over HTTPS and runs `freescout:module-update freemfs` only for a newer compatible version. The native updater clears application caches during updates. Check exit status and logs for failures. Remove the scheduled job before uninstalling. Protect GitHub release permissions because published releases can run code on installations with automatic updates enabled.
+The Jekyll site lives in `docs/`. Run `jekyll serve --source docs --destination docs/_site` and open [the local site](http://localhost:4000/FreemFS/).
+
+[Report issues](https://github.com/WebberZone/FreemFS/issues) with the relevant versions and steps to reproduce. Redact credentials, customer data and license keys.
+
+## License
+
+[GNU Affero General Public License v3.0 only](LICENSE)
