@@ -1,0 +1,17 @@
+{
+    "name": "FreemiusLite",
+    "alias": "freemiuslite",
+    "description": "Freemius licences and subscriptions in the conversation sidebar.",
+    "version": "1.0.0",
+    "requiredAppVersion": "1.8.256",
+    "license": "AGPL-3.0",
+    "author": "WebberZone",
+    "authorUrl": "https://webberzone.com/",
+    "detailsUrl": "https://github.com/WebberZone/FreemFS",
+    "active": 0,
+    "order": 0,
+    "providers": ["Modules\\FreemiusLite\\Providers\\FreemiusLiteServiceProvider"],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
