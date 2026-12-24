@@ -1,0 +1,40 @@
+- label: Site limit
+  subject: Can I add a second site?
+  name: Alex Lee
+  initials: AL
+  email: alex@example.com
+  message: I’ve just launched a second website. My license works on the first site, but I can’t activate it on the new one. Do staging sites count?
+  product: Knowledge Base
+  status: Active
+  expiry: May 12, 2028
+  sites: 1 of 1
+  local: 2
+  renewal: Annual, renewing
+  answer: Alex has used the one production activation on this plan. The two staging sites are counted separately. Ask whether Alex wants to move the license or use it on both sites.
+- label: Canceled renewal
+  subject: Can I still use my license?
+  name: Eva Patel
+  initials: EP
+  email: eva@example.org
+  message: I turned off the annual renewal yesterday. I paid for the whole year, so why does my account say canceled?
+  product: Better Search
+  status: Active
+  expiry: April 18, 2028
+  sites: 2 of 3
+  local: 0
+  renewal: Annual, canceled
+  answer: Eva canceled the next payment. The license stays active until April 18, 2028. Check the license expiry separately from the subscription status.
+- label: Different email
+  subject: Did you receive my order?
+  name: Sam Rivera
+  initials: SR
+  email: sam@example.net
+  purchase: orders@example.net
+  message: I’m writing from my personal account. Our accounts team bought the plugin using the billing address. Can you check whether our order went through?
+  product: Contextual Related Posts
+  status: Active
+  expiry: Lifetime
+  sites: 0 of 5
+  local: 0
+  renewal: No subscription
+  answer: Both email addresses are already on Sam’s FreeScout profile. FreemFS matched the billing address and found a lifetime license with all five activations available.

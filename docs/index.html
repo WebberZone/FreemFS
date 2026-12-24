@@ -2,48 +2,100 @@
 layout: default
 title: Freemius integration for FreeScout
 ---
-<section class="hero">
+<header class="hero">
   <div>
-    <p class="kicker">FreemFS &nbsp; / &nbsp; FreeScout module</p>
-    <h1>Check a Freemius license <em>inside FreeScout</em></h1>
-    <p class="lead">When a customer asks why they can’t activate another site, open their ticket. The sidebar shows their plan, renewal status and how many sites they’ve activated.</p>
+    <p class="kicker">FreemFS <span>/</span> Open source FreeScout module</p>
+    <h1>Freemius licenses<br>in FreeScout</h1>
+    <p class="lead">See the customer’s plan, renewal status and site activations alongside their support request. FreemFS checks every email address on their FreeScout profile.</p>
     <div class="actions">
-      <a class="btn-primary" href="{{ site.repo }}/releases/latest/download/FreemFS.zip">Download FreemFS 1.0.1 ↓</a>
+      <a class="btn-primary" href="{{ site.repo }}/releases/latest/download/FreemFS.zip"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Download FreemFS</a>
       <a class="btn-outline" href="{{ '/guide/' | relative_url }}">Setup guide →</a>
     </div>
-    <p class="meta">FreeScout 1.8.256 or later · PHP cURL · AGPL-3.0</p>
+    <p class="meta"><a href="{{ site.repo }}/releases/latest">Version 1.0.1</a> · FreeScout 1.8.256+ · PHP cURL</p>
   </div>
-  <figure>
-    <div class="ticket">
-      <div class="subject"><span>EXAMPLE TICKET</span><strong>Can I add a second site?</strong></div>
-      <div class="panel">
-        <strong>FreemFS</strong>
-        <p>Knowledge Base<br><span>alex@example.com ↗</span></p>
-        <strong>Pro</strong>
-        <dl>
-          <dt>License</dt><dd>Active</dd>
-          <dt>Expires</dt><dd>May 12, 2028</dd>
-          <dt>Production sites</dt><dd>1 of 1</dd>
-          <dt>Local or staging</dt><dd>0</dd>
-          <dt>Renewal</dt><dd>Canceled · Annual</dd>
-        </dl>
-      </div>
+  <img src="{{ '/assets/img/mailbox.svg' | relative_url }}" width="560" height="385" alt="">
+</header>
+
+<section id="demo" aria-labelledby="preview-heading">
+  <div class="intro">
+    <h2 id="preview-heading">Try the ticket sidebar</h2>
+    <p>Choose a sample ticket to see what the agent sees.</p>
+  </div>
+  <div class="desk">
+    <div class="switcher" role="group" aria-label="Sample tickets" hidden>
+      {% for ticket in site.data.tickets %}
+      <button type="button" aria-controls="ticket-{{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ ticket.label }}</button>
+      {% endfor %}
     </div>
-    <figcaption>Sample customer data</figcaption>
-  </figure>
-</section>
-<section class="answers">
-  <p class="kicker">Reading the sidebar</p>
-  <h2>What can you tell this customer?</h2>
-  <div class="columns">
-    <div><h3>They’ve used their activation</h3><p>The plan covers one production site and it’s already active. Local and staging activations appear separately.</p></div>
-    <div><h3>The license is still active</h3><p>The customer canceled the annual renewal. They can use the current license until May 12, 2028.</p></div>
-    <div><h3>You can check again</h3><p>Follow the customer’s email link to Freemius. If they’ve just changed their plan, click <strong>Refresh</strong> in FreeScout to skip the 15-minute cache.</p></div>
+    <div aria-live="polite" aria-atomic="true">
+      {% for ticket in site.data.tickets %}
+      <div class="case" id="ticket-{{ forloop.index }}">
+        <div class="conversation">
+          <div class="sender">
+            <b aria-hidden="true">{{ ticket.initials }}</b>
+            <div><strong>{{ ticket.name }}</strong><span>{{ ticket.email }}</span></div>
+          </div>
+          <h3>{{ ticket.subject }}</h3>
+          <p>{{ ticket.message }}</p>
+        </div>
+        <aside aria-label="Example FreemFS results">
+          <h3>FreemFS</h3>
+          <strong>{{ ticket.product }} Pro</strong>
+          <span>{{ ticket.purchase | default: ticket.email }}</span>
+          <dl>
+            <dt>License</dt><dd class="active">{{ ticket.status }}</dd>
+            <dt>Expiry</dt><dd>{{ ticket.expiry }}</dd>
+            <dt>Production sites</dt><dd>{{ ticket.sites }}</dd>
+            <dt>Local or staging</dt><dd>{{ ticket.local }}</dd>
+            <dt>Billing</dt><dd>{{ ticket.renewal }}</dd>
+          </dl>
+        </aside>
+        <div class="note"><strong>What to tell {{ ticket.name | split: ' ' | first }}</strong><p>{{ ticket.answer }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
   </div>
+  <p class="caption">Illustrative preview with fictional customers. No data is sent to Freemius.</p>
 </section>
-<section class="start">
-  <h2>Manage multiple products in one form</h2>
-  <p>Add a row for each product and save them together. If you’re waiting for a Bearer token, save the product name and ID now. FreemFS starts checking that product when you add its token.</p>
-  <a href="{{ '/guide/' | relative_url }}">Install and configure FreemFS →</a>
-  <p><a href="{{ site.repo }}/blob/main/CHANGELOG.md">FreemFS changelog</a></p>
+<script>
+(function () {
+  const bar = document.querySelector('.switcher');
+  const buttons = Array.from(bar.querySelectorAll('button'));
+  function select(current) {
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button === current));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== current;
+    });
+  }
+  buttons.forEach(button => button.addEventListener('click', () => select(button)));
+  select(buttons[0]);
+  bar.hidden = false;
+})();
+</script>
+
+<section class="setup" id="setup">
+  <div>
+    <p class="kicker">Getting started</p>
+    <h2>Connect your products</h2>
+    <a href="{{ '/guide/' | relative_url }}">Read the installation guide →</a>
+  </div>
+  <ol>
+    <li><h3>Install the module</h3><p>Extract <strong>FreemFS.zip</strong> into your FreeScout <code>Modules</code> directory and activate FreemFS under <strong>Manage → Modules</strong>.</p></li>
+    <li><h3>Add a row for each product</h3><p>Open <strong>Manage → Settings → FreemFS</strong>. Enter each product’s name, ID and Freemius Bearer token. Click <strong>Save products</strong> once.</p></li>
+    <li><h3>Open a conversation</h3><p>Read the ticket while the sidebar loads. Select the matched email to open the customer’s record in Freemius.</p></li>
+  </ol>
+</section>
+<section class="faq">
+  <h2>Common questions</h2>
+  <details><summary>What if the purchase email is different?</summary><p>FreemFS checks every address saved on the customer profile. If the purchase address is missing, verify it belongs to the customer before adding it. FreemFS does not infer ownership from a name or email signature.</p></details>
+  <details><summary>How quickly will a renewal show up?</summary><p>Results are cached for 15 minutes. Click <strong>Refresh</strong> in the sidebar to check again immediately after a purchase, renewal or cancellation.</p></details>
+  <details><summary>Can an agent change a license?</summary><p>FreemFS only reads Freemius data. Administrators manage encrypted tokens. Agents can see results for conversations they have permission to open. The tokens themselves can authorize changes, so keep them private.</p></details>
+  <details><summary>What does FreemFS send to Freemius?</summary><p>Your FreeScout server sends the customer’s saved email addresses to Freemius for each configured product. It doesn’t send the message body. <a href="{{ '/guide/' | relative_url }}#privacy-and-access">Review privacy and access</a>.</p></details>
+  <details><summary>What happens if an API request fails?</summary><p>The affected product shows an error. Other products can still return results. “No Freemius account found” means the completed checks found no match.</p></details>
+</section>
+<section class="end">
+  <h2>FreemFS</h2>
+  <a href="{{ site.repo }}/blob/main/CHANGELOG.md">Changelog</a>
+  <a href="{{ site.repo }}/issues">Report an issue</a>
+  <a href="{{ site.repo }}/blob/main/LICENSE">AGPL-3.0</a>
 </section>
