@@ -1,5 +1,9 @@
 # FreemFS changelog
 
+## [1.0.3](https://github.com/WebberZone/FreemFS/releases/tag/v1.0.3) · December 24, 2026
+
+- Extended the cache for successful lookups, including empty matches, from 15 minutes to 24 hours. **Refresh** still checks Freemius immediately.
+
 ## [1.0.2](https://github.com/WebberZone/FreemFS/releases/tag/v1.0.2) · December 24, 2026
 
 - Redesigned the conversation sidebar with the FreemFS mailbox illustration, color-coded license status and separate rows for production and local or staging sites.

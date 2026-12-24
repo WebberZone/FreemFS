@@ -102,7 +102,7 @@ class Controller extends \Illuminate\Routing\Controller
             if ($request->query('refresh') === '1') {
                 \Cache::forget($key);
             }
-            $accounts = \Cache::remember($key, 15, function () use ($product, $emails) {
+            $accounts = \Cache::remember($key, 24 * 60, function () use ($product, $emails) {
                 $client = new Client($product['id'], decrypt($product['encrypted']));
                 return $client->lookup($emails);
             });

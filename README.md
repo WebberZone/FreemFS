@@ -2,7 +2,7 @@
 
 FreemFS shows a customer’s Freemius licenses and subscriptions in the FreeScout conversation sidebar. You can check which plan they bought, whether it renews and how many sites they’ve activated while you read their ticket.
 
-[Download FreemFS 1.0.2](https://github.com/WebberZone/FreemFS/releases/latest/download/FreemFS.zip) · [See an example](https://webberzone.github.io/FreemFS/) · [Setup guide](https://webberzone.github.io/FreemFS/guide/) · [Changelog](CHANGELOG.md)
+[Download FreemFS 1.0.3](https://github.com/WebberZone/FreemFS/releases/latest/download/FreemFS.zip) · [See an example](https://webberzone.github.io/FreemFS/) · [Setup guide](https://webberzone.github.io/FreemFS/guide/) · [Changelog](CHANGELOG.md)
 
 ## What agents see
 
@@ -10,7 +10,7 @@ FreemFS checks every email address on the customer record against each connected
 
 The mailbox icon marks the FreemFS panel. Each license shows its status in text and color, with separate counts for production and local or staging sites. Billing shows whether a subscription renews. A canceled subscription can still have an active license until it expires.
 
-Each product loads independently after the conversation opens. Results, including empty matches, are cached for 15 minutes. **Refresh** requests fresh data. If a lookup fails, the sidebar identifies the affected product and keeps the other results visible.
+Each product loads independently after the conversation opens. Results, including empty matches, are cached for 24 hours. **Refresh** requests fresh data. Failed lookups are never cached. If a lookup fails, the sidebar identifies the affected product and keeps the other results visible.
 
 ## Install and configure
 
