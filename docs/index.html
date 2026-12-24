@@ -11,7 +11,7 @@ title: Freemius integration for FreeScout
       <a class="btn-primary" href="{{ site.repo }}/releases/latest/download/FreemFS.zip"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Download FreemFS</a>
       <a class="btn-outline" href="{{ '/guide/' | relative_url }}">Setup guide →</a>
     </div>
-    <p class="meta"><a href="{{ site.repo }}/releases/latest">Version 1.0.2</a> · FreeScout 1.8.256+ · PHP cURL</p>
+    <p class="meta"><a href="{{ site.repo }}/releases/latest">Version 1.0.3</a> · FreeScout 1.8.256+ · PHP cURL</p>
   </div>
   <img src="{{ '/assets/img/mailbox.svg' | relative_url }}" width="560" height="385" alt="">
 </header>
@@ -88,7 +88,7 @@ title: Freemius integration for FreeScout
 <section class="faq">
   <h2>Common questions</h2>
   <details><summary>What if the purchase email is different?</summary><p>FreemFS checks every address saved on the customer profile. If the purchase address is missing, verify it belongs to the customer before adding it. FreemFS does not infer ownership from a name or email signature.</p></details>
-  <details><summary>How quickly will a renewal show up?</summary><p>Results are cached for 15 minutes. Click <strong>Refresh</strong> in the sidebar to check again immediately after a purchase, renewal or cancellation.</p></details>
+  <details><summary>How quickly will a renewal show up?</summary><p>Results are cached for 24 hours. Click <strong>Refresh</strong> in the sidebar to check again immediately after a purchase, renewal or cancellation.</p></details>
   <details><summary>Can an agent change a license?</summary><p>FreemFS only reads Freemius data. Administrators manage encrypted tokens. Agents can see results for conversations they have permission to open. The tokens themselves can authorize changes, so keep them private.</p></details>
   <details><summary>What does FreemFS send to Freemius?</summary><p>Your FreeScout server sends the customer’s saved email addresses to Freemius for each configured product. It doesn’t send the message body. <a href="{{ '/guide/' | relative_url }}#privacy-and-access">Review privacy and access</a>.</p></details>
   <details><summary>What happens if an API request fails?</summary><p>The affected product shows an error. Other products can still return results. “No Freemius account found” means the completed checks found no match.</p></details>

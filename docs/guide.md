@@ -39,7 +39,7 @@ An active license can have a canceled subscription. Check the expiration date be
 - **No Freemius account found.** Check whether the purchase email appears on the FreeScout customer record and whether you connected the right product.
 - **Freemius lookup failed.** Check the product ID and token belong together. Verify outbound HTTPS access from your server. A failed lookup for one product leaves other results visible.
 - **Rate limit reached.** Wait before trying again. Repeated refreshes make more API requests.
-- **An old plan still appears.** Click **Refresh** after a purchase, renewal or cancellation. FreemFS caches successful results, including empty matches, for 15 minutes.
+- **An old plan still appears.** Click **Refresh** after a purchase, renewal or cancellation. FreemFS caches successful results, including empty matches, for 24 hours.
 
 ## Privacy and access
 
@@ -49,7 +49,7 @@ FreemFS uses GET requests to Freemius. The token itself can authorize changes, s
 
 ## Updates and removal
 
-Check **Manage → Modules** for updates. [Version 1.0.2]({{ site.repo }}/blob/main/CHANGELOG.md) keeps your existing products and encrypted tokens when you upgrade from 1.0.0 or 1.0.1. Look for the mailbox icon in the conversation sidebar. Each license lists production and local or staging sites separately.
+Check **Manage → Modules** for updates. [Version 1.0.3]({{ site.repo }}/blob/main/CHANGELOG.md) keeps your existing products and encrypted tokens when you upgrade from an earlier 1.0.x release. The cache now lasts 24 hours. Click **Refresh** to check for changes sooner.
 
 ### Automatic updates
 
