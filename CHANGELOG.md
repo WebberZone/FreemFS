@@ -1,5 +1,9 @@
 # FreemFS changelog
 
+## 1.0.1
+
+- Add or edit multiple products in one form. Save product details before entering tokens and skip incomplete products in ticket lookups.
+
 ## 1.0.0
 
 - Added admin-managed products and encrypted product Bearer tokens.

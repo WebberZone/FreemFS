@@ -7,7 +7,7 @@ A conversation sidebar for FreeScout 1.8.256. Each configured product uses its o
 1. Use HTTPS, disable production debugging and request-body tracing, and keep FreeScout’s APP_KEY stable and private. PHP needs cURL with trusted CA certificates and outbound HTTPS access to api.freemius.com. Use a persistent FreeScout cache driver.
 2. Extract the ZIP into the FreeScout Modules directory. Check that the path is `Modules/FreemFS/module.json` with no extra directory level.
 3. Activate **FreemFS** under Manage → Modules. If needed, run `php artisan freescout:clear-cache` from the FreeScout root as its usual application user.
-4. As an administrator, open Manage → Settings → **FreemFS**. Add Contextual Related Posts, Top 10, Better Search and Knowledge Base individually. For each product, get its ID from Settings → Information and its API Bearer Authorization Token from Settings → API & Keys in the Freemius developer dashboard. Paste only the token into the password field and save that product.
+4. As an administrator, open Manage → Settings → **FreemFS**. Use Add product to create as many rows as needed. For each product, get its ID from Settings → Information and its API Bearer Authorization Token from Settings → API & Keys in the Freemius developer dashboard. Paste only the token into each password field and choose Save products once. Rows saved without a token remain inactive until configured.
 5. Open a conversation. Refresh repeats the lookups. Check a known subscription, a secondary address and an address with no account.
 
 Leave the token blank to retain it when renaming a product. To change the ID remove the product and add it again with its own token. Removing a product has no effect on Freemius.

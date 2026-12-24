@@ -13,34 +13,69 @@ class Controller extends \Illuminate\Routing\Controller
     public static function names()
     {
         abort_unless(auth()->check(), 403);
-        return array_column(Option::get(self::KEY, []), 'name', 'id');
+        $active = array_filter(Option::get(self::KEY, []), function ($product) {
+            return !empty($product['encrypted']);
+        });
+        return array_column($active, 'name', 'id');
+    }
+
+    public static function settingsRows()
+    {
+        abort_unless(auth()->user()->isAdmin(), 403);
+        $rows = [];
+        foreach (Option::get(self::KEY, []) as $product) {
+            $rows[] = [
+                'id' => $product['id'],
+                'name' => $product['name'],
+                'configured' => !empty($product['encrypted']),
+            ];
+        }
+        return $rows;
+    }
+
+    public static function revision()
+    {
+        abort_unless(auth()->user()->isAdmin(), 403);
+        return hash_hmac('sha256', serialize(Option::get(self::KEY, [])), config('app.key'));
     }
 
     public function save(Request $request)
     {
         abort_unless(auth()->user()->isAdmin(), 403);
-        $products = Option::get(self::KEY, []);
-        $id = $request->post('product');
-        $name = $request->post('name');
-        $token = $request->post('credential');
-        $request->request->remove('credential');
+        $rows = $request->post('products', []);
+        $request->request->remove('products');
         $back = redirect()->route('settings', ['section' => 'freemfs']);
-        if (!is_string($id) || !preg_match('/^[1-9][0-9]{0,17}$/D', $id)) {
-            return $back->with('freemfs_error', 'Enter a numeric product ID.');
+        if (!is_array($rows) || $request->post('complete') !== '1') {
+            return $back->with('freemfs_error', 'Incomplete form. Reload the page and try again.');
         }
-        if ($request->post('remove') === '1') {
-            unset($products[$id]);
-        } else {
-            $new = $request->post('new') === '1';
-            if ($new === isset($products[$id]) || !is_string($name) || !trim($name) || strlen($name) > 150) {
-                return $back->with('freemfs_error', 'Check the product name and ID. IDs must be unique.');
+        $revision = $request->post('revision');
+        if (!is_string($revision) || !hash_equals(self::revision(), $revision)) {
+            return $back->with('freemfs_error', 'Products changed since you opened this page. Review the latest settings and try again.');
+        }
+        $products = Option::get(self::KEY, []);
+        $seen = [];
+        foreach ($rows as $row) {
+            $id = $row['id'] ?? null;
+            $name = $row['name'] ?? null;
+            $token = $row['credential'] ?? '';
+            if (!is_array($row) || !is_string($id) || !preg_match('/^[1-9][0-9]{0,17}$/D', $id)
+                || isset($seen[$id]) || isset($products[$id]) !== (($row['original'] ?? '') === $id)) {
+                return $back->with('freemfs_error', 'Use unique numeric product IDs. Reload if another administrator changed this list.');
             }
-            if (!$new && ($token === null || $token === '')) {
-                $encrypted = $products[$id]['encrypted'];
-            } elseif (is_string($token) && preg_match('/^[!-~]{1,4096}$/D', $token)) {
+            $seen[$id] = true;
+            if (($row['remove'] ?? '') === '1') {
+                unset($products[$id]);
+                continue;
+            }
+            if (!is_string($name) || trim($name) === '' || mb_strlen($name) > 150) {
+                return $back->with('freemfs_error', 'Enter a product name of up to 150 characters.');
+            }
+            $encrypted = $products[$id]['encrypted'] ?? null;
+            if ($token !== '') {
+                if (!is_string($token) || !preg_match('/^[!-~]{1,4096}$/D', $token)) {
+                    return $back->with('freemfs_error', 'Enter tokens without spaces or the Bearer prefix.');
+                }
                 $encrypted = encrypt($token);
-            } else {
-                return $back->with('freemfs_error', 'Enter the token without spaces or the Bearer prefix.');
             }
             $products[$id] = ['id' => $id, 'name' => trim($name), 'encrypted' => $encrypted];
         }
@@ -57,7 +92,7 @@ class Controller extends \Illuminate\Routing\Controller
         $conversation = Conversation::findOrFail($conversationId);
         abort_unless(auth()->user()->can('view', $conversation), 403);
         $products = Option::get(self::KEY, []);
-        abort_unless(isset($products[$productId]), 404);
+        abort_unless(!empty($products[$productId]['encrypted']), 404);
         $product = $products[$productId];
         $customer = $conversation->customer;
         $emails = $customer ? array_unique(array_map('trim', $customer->getEmailsAsArray())) : [];
