@@ -3,6 +3,13 @@ set -eu
 cd "$(dirname "$0")"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+php -r '
+$manifest = json_decode(file_get_contents("module.json"), true);
+if (($manifest["requiredAppVersion"] ?? "") !== "1.8.256") {
+    fwrite(STDERR, "This update channel must remain compatible with FreeScout 1.8.256. Use a separate channel for a new minimum.\n");
+    exit(1);
+}
+'
 php Tests/run.php
 mkdir "$work/FreemiusLite"
 cp -R Tests Client.php Controller.php Providers Resources module.json LICENSE README.md CHANGELOG.md "$work/FreemiusLite/"
