@@ -7,7 +7,7 @@ if (PHP_SAPI !== 'cli') {
 function manifest($json)
 {
     $data = json_decode($json, true);
-    if (($data['alias'] ?? '') !== 'freemiuslite' || ($data['name'] ?? '') !== 'Glue for Freemius and Freescout'
+    if (($data['alias'] ?? '') !== 'freemfs' || ($data['name'] ?? '') !== 'FreemFS'
         || !preg_match('/^\d+\.\d+\.\d+$/D', $data['version'] ?? '')
         || !preg_match('/^\d+\.\d+\.\d+$/D', $data['requiredAppVersion'] ?? '')) {
         throw new RuntimeException('Invalid release manifest');
@@ -17,7 +17,7 @@ function manifest($json)
 
 function checkRelease()
 {
-    $file = 'Modules/FreemiusLite/module.json';
+    $file = 'Modules/FreemFS/module.json';
     $local = manifest(file_get_contents($file));
     $url = 'https://github.com/WebberZone/FreemFS/releases/latest/download/module.json';
     $curl = curl_init($url);
@@ -44,13 +44,13 @@ function checkRelease()
     $app = require 'bootstrap/app.php';
     $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
     $kernel->bootstrap();
-    if (!App\Module::isActive('freemiuslite') || !config('app.curl_ssl_verifypeer')
+    if (!App\Module::isActive('freemfs') || !config('app.curl_ssl_verifypeer')
         || version_compare(config('app.version'), $release['requiredAppVersion'], '<')) {
         throw new RuntimeException('Check module activation, HTTPS verification and FreeScout version');
     }
-    if ($kernel->call('freescout:module-update', ['module_alias' => 'freemiuslite']) !== 0
+    if ($kernel->call('freescout:module-update', ['module_alias' => 'freemfs']) !== 0
         || version_compare(manifest(file_get_contents($file))['version'], $release['version'], '<')
-        || !App\Module::where('alias', 'freemiuslite')->where('active', 1)->exists()) {
+        || !App\Module::where('alias', 'freemfs')->where('active', 1)->exists()) {
         throw new RuntimeException('Update failed. Check Manage > Modules');
     }
     echo 'Updated from '.$local['version'].' to '.manifest(file_get_contents($file))['version'].PHP_EOL;

@@ -1,7 +1,7 @@
 {
-    "name": "Glue for Freemius and Freescout",
-    "alias": "freemiuslite",
-    "description": "Freemius licences and subscriptions in the conversation sidebar.",
+    "name": "FreemFS",
+    "alias": "freemfs",
+    "description": "Freemius integration for FreeScout. View licences and subscriptions in the conversation sidebar.",
     "version": "1.0.0",
     "requiredAppVersion": "1.8.256",
     "license": "AGPL-3.0",
@@ -12,7 +12,7 @@
     "latestVersionZipUrl": "https://github.com/WebberZone/FreemFS/releases/latest/download/FreemFS.zip",
     "active": 0,
     "order": 0,
-    "providers": ["Modules\\FreemiusLite\\Providers\\FreemiusLiteServiceProvider"],
+    "providers": ["Modules\\FreemFS\\Providers\\FreemFSServiceProvider"],
     "aliases": {},
     "files": [],
     "requires": []

@@ -1,11 +1,11 @@
-<section data-freemiuslite class="panel panel-default">
+<section data-freemfs class="panel panel-default">
     <div class="panel-heading">
         <button class="btn btn-xs btn-default pull-right" type="button">Refresh</button>
-        <strong>Glue for Freemius and Freescout</strong>
+        <strong>FreemFS</strong>
     </div>
     <div class="panel-body" aria-live="polite">
         @foreach($products as $id => $name)
-            <div data-url="{{ route('freemiuslite.status', [$conversation->id, $id]) }}" hidden>
+            <div data-url="{{ route('freemfs.status', [$conversation->id, $id]) }}" hidden>
                 <strong>{{ $name }}</strong>
                 <div></div>
             </div>
@@ -14,8 +14,8 @@
     </div>
 </section>
 <script {!! \Helper::cspNonceAttr() !!}>
-document.querySelectorAll('[data-freemiuslite]').forEach(function (panel) {
-    panel.removeAttribute('data-freemiuslite');
+document.querySelectorAll('[data-freemfs]').forEach(function (panel) {
+    panel.removeAttribute('data-freemfs');
     var button = panel.querySelector('button');
     var rows = panel.querySelectorAll('[data-url]');
     var message = panel.querySelector('span');

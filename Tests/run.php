@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\FreemiusLite;
+namespace Modules\FreemFS;
 
 if (PHP_SAPI !== 'cli') {
     exit;

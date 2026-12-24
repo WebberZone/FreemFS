@@ -1,20 +1,20 @@
-# Glue for Freemius and Freescout 1.0.0
+# FreemFS – Freemius integration for FreeScout
 
 A conversation sidebar for FreeScout 1.8.256. Each configured product uses its own Freemius Bearer token. No developer credentials, core patches, migrations, queue workers or additional Composer packages are needed.
 
 ## Install
 
 1. Use HTTPS, disable production debugging and request-body tracing, and keep FreeScout’s APP_KEY stable and private. PHP needs cURL with trusted CA certificates and outbound HTTPS access to api.freemius.com. Use a persistent FreeScout cache driver.
-2. Extract the ZIP into the FreeScout Modules directory. Check that the path is `Modules/FreemiusLite/module.json` with no extra directory level.
-3. Activate **Glue for Freemius and Freescout** under Manage → Modules. If needed, run `php artisan freescout:clear-cache` from the FreeScout root as its usual application user.
-4. As an administrator, open Manage → Settings → **Glue for Freemius and Freescout**. Add Contextual Related Posts, Top 10, Better Search and Knowledge Base individually. For each product, get its ID from Settings → Information and its API Bearer Authorization Token from Settings → API & Keys in the Freemius developer dashboard. Paste only the token into the password field and save that product.
+2. Extract the ZIP into the FreeScout Modules directory. Check that the path is `Modules/FreemFS/module.json` with no extra directory level.
+3. Activate **FreemFS** under Manage → Modules. If needed, run `php artisan freescout:clear-cache` from the FreeScout root as its usual application user.
+4. As an administrator, open Manage → Settings → **FreemFS**. Add Contextual Related Posts, Top 10, Better Search and Knowledge Base individually. For each product, get its ID from Settings → Information and its API Bearer Authorization Token from Settings → API & Keys in the Freemius developer dashboard. Paste only the token into the password field and save that product.
 5. Open a conversation. Refresh repeats the lookups. Check a known subscription, a secondary address and an address with no account.
 
 Leave the token blank to retain it when renaming a product. To change the ID remove the product and add it again with its own token. Removing a product has no effect on Freemius.
 
 ## Behaviour and privacy
 
-FreeScout stores encrypted tokens in the freemiuslite_products option using its application key. The settings form submits a new token to FreeScout by local POST with CSRF protection. Saved tokens never populate the form. Protect database backups and the application key separately. The module does not log credentials. Exclude the settings request body and outgoing Authorization header from external tracing.
+FreeScout stores encrypted tokens in the freemfs_products option using its application key. The settings form submits a new token to FreeScout by local POST with CSRF protection. Saved tokens never populate the form. Protect database backups and the application key separately. The module does not log credentials. Exclude the settings request body and outgoing Authorization header from external tracing.
 
 Each product loads independently after the sidebar renders. FreeScout checks the conversation view policy before reading customer data or cache entries. Every distinct nonblank email on the customer record is sent to each configured product as a query parameter. Matching is case-insensitive and exact. Only FreeScout makes authenticated calls, using GET over HTTPS without redirects. Requests have a one-second connect timeout, three seconds total per call and a twelve-second budget per product. Paged collections use 50 records per page and fail if 100 full pages are reached.
 
@@ -24,7 +24,7 @@ Sites are activation counts, split into production and local/staging. A null exp
 
 ## Remove
 
-Remove each product in settings to delete its encrypted token, then deactivate the module under Manage → Modules and delete the FreemiusLite directory. Deactivation alone retains settings. Cached summaries expire after 15 minutes. To clear them immediately, use FreeScout’s application-wide cache clear command above. Existing backups may retain old encrypted settings.
+Remove each product in settings to delete its encrypted token, then deactivate the module under Manage → Modules. Run `php artisan freescout:clear-cache` before deleting the FreemFS directory, then clear the cache again. Deactivation alone retains settings. Cached summaries expire after 15 minutes. To clear them immediately, use FreeScout’s application-wide cache clear command above. Existing backups may retain old encrypted settings.
 
 ## Verification
 
@@ -40,8 +40,8 @@ AGPL-3.0-only. See LICENSE.
 
 ## Releases and updates
 
-Run `./build.sh` after updating the version in module.json and the changelog. Attach both `dist/module.json` and `dist/FreemFS.zip` to the same stable GitHub release and mark it latest. Publish both assets together. The ZIP must contain the FreemiusLite directory. GitHub’s automatic source archives have a different layout.
+Run `./build.sh` after updating the version in module.json and the changelog. Attach both `dist/module.json` and `dist/FreemFS.zip` to the same stable GitHub release and mark it latest. Publish both assets together. The ZIP must contain the FreemFS directory. GitHub’s automatic source archives have a different layout.
 
 Keep this release channel compatible with FreeScout 1.8.256. Its native manual updater does not enforce the minimum version for third-party modules. The build rejects a changed minimum. Publish incompatible versions separately.
 
-FreeScout can check the release from Manage → Modules. For unattended checks, install tools/check-update.php outside the web root and run it daily as the FreeScout application user from the FreeScout root. The script checks the latest stable release over HTTPS and runs `freescout:module-update freemiuslite` only for a newer compatible version. The native updater clears application caches during updates. Check exit status and logs for failures. Remove the scheduled job before uninstalling. Protect GitHub release permissions because published releases can run code on installations with automatic updates enabled.
+FreeScout can check the release from Manage → Modules. For unattended checks, install tools/check-update.php outside the web root and run it daily as the FreeScout application user from the FreeScout root. The script checks the latest stable release over HTTPS and runs `freescout:module-update freemfs` only for a newer compatible version. The native updater clears application caches during updates. Check exit status and logs for failures. Remove the scheduled job before uninstalling. Protect GitHub release permissions because published releases can run code on installations with automatic updates enabled.

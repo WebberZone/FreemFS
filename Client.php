@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\FreemiusLite;
+namespace Modules\FreemFS;
 
 use RuntimeException;
 

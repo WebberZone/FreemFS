@@ -11,16 +11,16 @@ if (($manifest["requiredAppVersion"] ?? "") !== "1.8.256") {
 }
 '
 php Tests/run.php
-mkdir "$work/FreemiusLite"
-cp -R Tests Client.php Controller.php Providers Resources module.json LICENSE README.md CHANGELOG.md "$work/FreemiusLite/"
-find "$work/FreemiusLite" -name '*.php' -print > "$work/files"
+mkdir "$work/FreemFS"
+cp -R Tests Client.php Controller.php Providers Resources module.json LICENSE README.md CHANGELOG.md "$work/FreemFS/"
+find "$work/FreemFS" -name '*.php' -print > "$work/files"
 while IFS= read -r file; do
     php -l "$file"
 done < "$work/files"
 mkdir -p dist
 (
     cd "$work"
-    zip -qr FreemFS.zip FreemiusLite -x '*/.DS_Store'
+    zip -qr FreemFS.zip FreemFS -x '*/.DS_Store'
 )
 unzip -tq "$work/FreemFS.zip"
 mv "$work/FreemFS.zip" dist/

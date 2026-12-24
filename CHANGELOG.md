@@ -1,4 +1,4 @@
-# Glue for Freemius and Freescout changelog
+# FreemFS changelog
 
 ## 1.0.0
 
