@@ -37,3 +37,9 @@ Local checks used the tagged FreeScout source, temporary SQLite tables, dummy cr
 ## Licence
 
 AGPL-3.0-only. See LICENSE.
+
+## Releases and updates
+
+Run `./build.sh` after updating the version in module.json and the changelog. Attach both `dist/module.json` and `dist/FreemiusLite.zip` to the same stable GitHub release and mark it latest. Publish both assets together. The ZIP must contain the FreemiusLite directory. GitHub’s automatic source archives have a different layout.
+
+FreeScout can check the release from Manage → Modules. For unattended checks, install tools/check-update.php outside the web root and run it daily as the FreeScout application user from the FreeScout root. The script checks the latest stable release over HTTPS and runs `freescout:module-update freemiuslite` only for a newer compatible version. The native updater clears application caches during updates. Check exit status and logs for failures. Remove the scheduled job before uninstalling. Protect GitHub release permissions because published releases can run code on installations with automatic updates enabled.

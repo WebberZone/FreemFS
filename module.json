@@ -8,6 +8,8 @@
     "author": "WebberZone",
     "authorUrl": "https://webberzone.com/",
     "detailsUrl": "https://github.com/WebberZone/FreemFS",
+    "latestVersionUrl": "https://github.com/WebberZone/FreemFS/releases/latest/download/module.json",
+    "latestVersionZipUrl": "https://github.com/WebberZone/FreemFS/releases/latest/download/FreemiusLite.zip",
     "active": 0,
     "order": 0,
     "providers": ["Modules\\FreemiusLite\\Providers\\FreemiusLiteServiceProvider"],

@@ -13,7 +13,7 @@
         <span>{{ $products ? 'Checking…' : 'No Freemius products configured.' }}</span>
     </div>
 </section>
-<script>
+<script {!! \Helper::cspNonceAttr() !!}>
 document.querySelectorAll('[data-freemiuslite]').forEach(function (panel) {
     panel.removeAttribute('data-freemiuslite');
     var button = panel.querySelector('button');
