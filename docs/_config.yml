@@ -1,0 +1,7 @@
+title: FreemFS
+description: Check Freemius licenses, renewals and site activations in the FreeScout conversation sidebar.
+url: https://webberzone.github.io
+baseurl: /FreemFS
+repo: https://github.com/WebberZone/FreemFS
+permalink: pretty
+theme: null

@@ -1,0 +1,198 @@
+/* ══════════════════════════════════════
+   DESIGN TOKENS — WebberZone Brand System
+   (ported from webberzone.github.io)
+══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --wz-teal:        #4a7c8a;
+  --wz-teal-dark:   #3d6875;
+  --wz-teal-text:   #2d5867;
+  --wz-rust:        #a64b28;
+  --wz-amber:       #ffbd59;
+  --wz-navy:        #1a2e3a;
+  --wz-black:       #0a0a0a;
+  --wz-warm-grey:   #57534d;
+  --wz-stone:       #e9e2da;
+  --wz-off-white:   #f7f3ee;
+  --wz-white:       #ffffff;
+
+  --wz-rust-hover:  #8e3d1f;
+  --wz-card-border: #e3dbd3;
+  --wz-card-shadow: rgba(26,46,58,.06);
+  --wz-focus-ring:  rgba(74,124,138,.4);
+  --r: 12px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--wz-off-white);
+  color: var(--wz-black);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  padding-top: calc(68px + env(safe-area-inset-top, 0px));
+}
+
+::selection { background: var(--wz-teal); color: var(--wz-white); }
+
+h1, h2, h3, h4, .h {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  color: var(--wz-navy);
+  letter-spacing: -.02em;
+}
+h1 { font-weight: 800; }
+h2 { font-weight: 700; margin: 2rem 0 .75rem; }
+h3, h4 { font-weight: 600; margin: 1.5rem 0 .5rem; }
+p { margin-bottom: 1rem; }
+code, pre {
+  font-family: 'Fira Code', ui-monospace, monospace;
+}
+code {
+  background: var(--wz-stone);
+  color: var(--wz-teal-text);
+  padding: .15em .4em;
+  border-radius: 4px;
+  font-size: .88em;
+}
+pre {
+  background: var(--wz-navy);
+  color: var(--wz-off-white);
+  padding: 18px 20px;
+  border-radius: var(--r);
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+pre code { background: none; color: inherit; padding: 0; }
+a { color: var(--wz-teal-text); }
+a:hover { color: var(--wz-teal-dark); }
+ul, ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+li { margin-bottom: .3rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid var(--wz-card-border); padding: 8px 12px; text-align: left; }
+th { background: var(--wz-stone); }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--wz-teal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  height: 68px;
+  background: var(--wz-white);
+  border-bottom: 1px solid var(--wz-stone);
+}
+.nav-logo { display: flex; align-items: center; text-decoration: none; }
+.nav-logo img { height: 32px; width: auto; display: block; }
+.nav-title {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--wz-navy);
+  margin-left: 12px;
+  font-size: 1.15rem;
+}
+.nav-links { display: flex; align-items: center; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.nav-links a {
+  color: var(--wz-warm-grey);
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 500;
+}
+.nav-links a:hover { color: var(--wz-teal-text); }
+.btn-gh {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--wz-navy); color: var(--wz-white) !important;
+  padding: 8px 18px; border-radius: 8px;
+  font-size: .84rem !important; font-weight: 600 !important;
+}
+.btn-gh:hover { background: #0f1f28 !important; }
+
+/* ══════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════ */
+.btn-primary, .btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none; padding: 12px 24px;
+  border-radius: 8px; font-weight: 600; font-size: .9rem;
+  transition: background .15s, transform .15s, border-color .15s;
+}
+.btn-primary { background: var(--wz-teal); color: var(--wz-white); }
+.btn-primary:hover { background: var(--wz-teal-dark); transform: translateY(-1px); color: var(--wz-white); }
+.btn-outline {
+  background: transparent; color: var(--wz-navy);
+  border: 1px solid var(--wz-stone);
+}
+.btn-outline:hover { border-color: var(--wz-teal); background: rgba(74,124,138,.04); transform: translateY(-1px); }
+footer { background: var(--wz-navy); padding: 40px 40px 28px; margin-top: 40px; }
+.footer-inner {
+  max-width: 1160px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+footer p { color: rgba(247,243,238,.6); font-size: .82rem; margin: 0; }
+footer a { color: rgba(247,243,238,.8); text-decoration: none; }
+footer a:hover { color: var(--wz-off-white); }
+
+.nav-title { margin-right:auto; text-decoration:none; }
+main { max-width:1160px; margin:auto; padding:0 36px; }
+.hero { display:grid; grid-template-columns:1.35fr 1fr; align-items:center; gap:6%; padding:66px 0; }
+.kicker,.subject span { color:var(--wz-rust); font-size:.76rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.hero h1 { font-size:clamp(2.7rem,5.2vw,4.6rem); line-height:1.01; max-width:16ch; }
+.hero em { font-style:normal; color:var(--wz-teal-text); }
+.lead { font-size:1.08rem; line-height:1.7; max-width:49ch; margin:24px 0; color:var(--wz-warm-grey); }
+.actions { display:flex; gap:12px; flex-wrap:wrap; }
+.btn-primary { background:var(--wz-teal-dark); }
+.meta,figcaption { font-size:.82rem; color:var(--wz-warm-grey); margin:14px 0 0; }
+figure { margin:0; }
+figcaption { text-align:center; }
+.ticket { border-radius:18px; background:var(--wz-navy); padding:26px; box-shadow:0 14px 32px #1a2e3a1c; }
+.subject span { color:var(--wz-amber); font-size:.7rem; }
+.subject strong { display:block; color:white; font:700 1.5rem/1.2 'League Spartan',sans-serif; margin:7px 0 18px; }
+.panel { border-radius:9px; background:white; padding:18px 22px; color:var(--wz-navy); font-size:.9rem; }
+.panel>strong:first-child { display:block; padding-bottom:10px; border-bottom:1px solid var(--wz-stone); }
+.panel p { margin:12px 0; font-weight:700; }
+.panel span { color:var(--wz-teal-text); font-weight:500; }
+dl { display:grid; grid-template-columns:1fr auto; gap:6px; margin-top:6px; }
+dt { color:var(--wz-warm-grey); }
+dd { text-align:right; font-weight:600; }
+dd:first-of-type { color:#19624b; }
+.answers,.start { border-top:1px solid var(--wz-card-border); padding:42px 0; }
+.answers h2,.start h2 { font-size:clamp(2rem,3vw,2.6rem); margin:0; }
+.columns { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+.columns h3 { font-size:1.35rem; }
+.columns p,.start p { color:var(--wz-warm-grey); max-width:64ch; }
+.start p { margin-top:14px; }
+article { max-width:740px; margin:auto; padding:54px 0; overflow-wrap:anywhere; }
+article h1 { font-size:clamp(2.4rem,5vw,3.5rem); line-height:1.06; margin:20px 0; }
+article h2 { font-size:1.9rem; scroll-margin-top:86px; }
+article li { margin-bottom:12px; }
+article ol,article ul { padding-left:1.4rem; }
+article a,.start a { color:var(--wz-teal-text); text-decoration:underline; text-underline-offset:3px; font-weight:700; }
+@media(max-width:850px) {
+  .hero,.columns { grid-template-columns:1fr; gap:22px; }
+  .hero { padding:40px 0; }
+  figure { max-width:460px; width:100%; margin:10px auto; }
+  .columns { gap:0; }
+  main { padding:0 20px; }
+  #nav { padding:0 16px; }
+  .nav-links li:nth-child(2) { display:none; }
+}
+@media(max-width:600px) {
+  .nav-links li:last-child { display:none; }
+  .nav-logo img { height:22px; }
+  .nav-title { font-size:1rem; }
+  .ticket { padding:16px; }
+  .panel { padding:14px; font-size:.82rem; }
+  .actions a { padding:12px 15px; }
+  footer { padding:28px 20px; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }

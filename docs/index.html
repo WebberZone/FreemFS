@@ -1,0 +1,48 @@
+---
+layout: default
+title: Freemius integration for FreeScout
+---
+<section class="hero">
+  <div>
+    <p class="kicker">FreemFS &nbsp; / &nbsp; FreeScout module</p>
+    <h1>Check a Freemius license <em>inside FreeScout</em></h1>
+    <p class="lead">When a customer asks why they can’t activate another site, open their ticket. The sidebar shows their plan, renewal status and how many sites they’ve activated.</p>
+    <div class="actions">
+      <a class="btn-primary" href="{{ site.repo }}/releases/latest/download/FreemFS.zip">Download FreemFS ↓</a>
+      <a class="btn-outline" href="{{ '/guide/' | relative_url }}">Setup guide →</a>
+    </div>
+    <p class="meta">FreeScout 1.8.256 or later · PHP cURL · AGPL-3.0</p>
+  </div>
+  <figure>
+    <div class="ticket">
+      <div class="subject"><span>EXAMPLE TICKET</span><strong>Can I add a second site?</strong></div>
+      <div class="panel">
+        <strong>FreemFS</strong>
+        <p>Knowledge Base<br><span>alex@example.com ↗</span></p>
+        <strong>Pro</strong>
+        <dl>
+          <dt>License</dt><dd>Active</dd>
+          <dt>Expires</dt><dd>May 12, 2028</dd>
+          <dt>Production sites</dt><dd>1 of 1</dd>
+          <dt>Local or staging</dt><dd>0</dd>
+          <dt>Renewal</dt><dd>Canceled · Annual</dd>
+        </dl>
+      </div>
+    </div>
+    <figcaption>Sample customer data</figcaption>
+  </figure>
+</section>
+<section class="answers">
+  <p class="kicker">Reading the sidebar</p>
+  <h2>What can you tell this customer?</h2>
+  <div class="columns">
+    <div><h3>They’ve used their activation</h3><p>The plan covers one production site and it’s already active. Local and staging activations appear separately.</p></div>
+    <div><h3>The license is still active</h3><p>The customer canceled the annual renewal. They can use the current license until May 12, 2028.</p></div>
+    <div><h3>You can check again</h3><p>Follow the customer’s email link to Freemius. If they’ve just changed their plan, click <strong>Refresh</strong> in FreeScout to skip the 15-minute cache.</p></div>
+  </div>
+</section>
+<section class="start">
+  <h2>Connect your first product</h2>
+  <p>You’ll need its product ID and Bearer token. FreemFS checks every email on the customer record against each product you connect.</p>
+  <a href="{{ '/guide/' | relative_url }}">Install and configure FreemFS →</a>
+</section>
