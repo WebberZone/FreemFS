@@ -92,6 +92,7 @@ title: Freemius integration for FreeScout
   <details><summary>Can an agent change a license?</summary><p>FreemFS only reads Freemius data. Administrators manage encrypted tokens. Agents can see results for conversations they have permission to open. The tokens themselves can authorize changes, so keep them private.</p></details>
   <details><summary>What does FreemFS send to Freemius?</summary><p>Your FreeScout server sends the customer’s saved email addresses to Freemius for each configured product. It doesn’t send the message body. <a href="{{ '/guide/' | relative_url }}#privacy-and-access">Review privacy and access</a>.</p></details>
   <details><summary>What happens if an API request fails?</summary><p>The affected product shows an error. Other products can still return results. “No Freemius account found” means the completed checks found no match.</p></details>
+  <details><summary>How do I update FreemFS automatically?</summary><p>Ask your server administrator to <a href="{{ '/guide/' | relative_url }}#automatic-updates">set up the daily checker</a>. It runs as the FreeScout application user and installs a newer compatible release when one is available. You can also update manually under <strong>Manage → Modules</strong>.</p></details>
 </section>
 <section class="end">
   <h2>FreemFS</h2>

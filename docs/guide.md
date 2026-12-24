@@ -49,7 +49,28 @@ FreemFS uses GET requests to Freemius. The token itself can authorize changes, s
 
 ## Updates and removal
 
-Check **Manage → Modules** for updates. [Version 1.0.1]({{ site.repo }}/blob/main/CHANGELOG.md) keeps your existing products and encrypted tokens when you upgrade from 1.0.0. For unattended updates, see the [optional daily checker]({{ site.repo }}#updates).
+Check **Manage → Modules** for updates. [Version 1.0.1]({{ site.repo }}/blob/main/CHANGELOG.md) keeps your existing products and encrypted tokens when you upgrade from 1.0.0.
+
+### Automatic updates
+
+The optional checker installs updates without asking for confirmation. Enable it only if you trust the release source. FreeScout clears its application cache during an update.
+
+1. Download [check-update.php]({{ site.repo }}/blob/main/tools/check-update.php) separately from the module ZIP. Save it outside the web root, for example at `/usr/local/lib/freemfs/check-update.php`.
+2. As the FreeScout application user, run the command below from your FreeScout directory. Adjust the paths for your server. This first run can install an update.
+
+   ```sh
+   cd /var/www/freescout && /usr/bin/php /usr/local/lib/freemfs/check-update.php
+   ```
+
+3. Add the following line to the same user's crontab to run the check daily at 04:17 in the cron timezone.
+
+   ```cron
+   17 4 * * * cd /var/www/freescout && /usr/bin/php /usr/local/lib/freemfs/check-update.php
+   ```
+
+The checker compares your installed version with the latest stable release. If you see `Current` followed by the version number, you're up to date. For a newer compatible release, it runs FreeScout's module updater. Monitor the job output and exit status for failures.
+
+### Removal
 
 To uninstall, stop any scheduled check and remove each product in settings to delete the stored tokens. Deactivate FreemFS, run `php artisan freescout:clear-cache` and remove `Modules/FreemFS`. Clear the cache again. Removing the module leaves your Freemius accounts and licenses unchanged.
 

@@ -203,7 +203,7 @@ dd { font-weight:700; text-align:right; }
 .setup p:last-child { margin:0; }
 .setup a,.end a { font-weight:700; text-underline-offset:4px; }
 .faq { border-top:1px solid #d6d4cb; row-gap:0; padding-block:56px; }
-.faq h2 { grid-row:1/6; }
+.faq details { grid-column:2; }
 details { border-bottom:1px solid #d6d4cb; }
 summary { display:flex; justify-content:space-between; gap:10px; padding:17px 0; cursor:pointer; font-weight:700; }
 summary::-webkit-details-marker { display:none; }
