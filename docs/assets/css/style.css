@@ -166,7 +166,7 @@ main { max-width:1232px; }
 .btn-outline { border-color:#a7b3b3; }
 .meta,.caption { font-size:.82rem; color:#54636a; }
 .meta a { text-underline-offset:3px; }
-#demo { scroll-margin-top:92px; background:#e2efec; padding:38px 5%; border-radius:24px; }
+#examples { scroll-margin-top:92px; background:#e2efec; padding:38px 5%; border-radius:24px; }
 .intro { display:flex; align-items:baseline; justify-content:space-between; gap:16px; }
 main h2 { font-size:clamp(2rem,3.4vw,3rem); line-height:1.06; margin:0; letter-spacing:-.03em; }
 .intro p { font-size:.95rem; margin:0; }
@@ -217,7 +217,7 @@ details[open] summary::after { content:"−"; }
   .note { margin:0 22px 22px; }
   .intro { display:block; }
   .intro p { margin-top:6px; }
-  #demo { padding:28px; }
+  #examples { padding:28px; }
   .hero h1 { font-size:5.95vw; }
   .actions a { padding:12px 14px; }
 }
@@ -242,7 +242,7 @@ details[open] summary::after { content:"−"; }
   .lead { font-size:1rem; }
   .actions { gap:8px; }
   .actions a { font-size:.82rem; padding:12px; }
-  #demo { margin-inline:-12px; padding:24px 12px; border-radius:14px; }
+  #examples { margin-inline:-12px; padding:24px 12px; border-radius:14px; }
   .switcher:not([hidden]) { padding:0; display:flex; }
   .switcher button { padding:13px 5px 10px; flex:1; font-size:.8rem; line-height:1.4; }
   .conversation,aside { padding:18px; }
